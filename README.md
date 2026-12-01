@@ -2,8 +2,9 @@
 Template Tugas Besar Matakuliah Struktur Data TA 2025/2026-1
 
 ## Ketentuan Umum
-- setiap infotype data memiliki string id dan minimal 2 atribut lain
-- struktur ADT infotype beserta mekanisme input output atribut didefinisikan dalam `tipe_data.h` dan `tipe_data.cpp`
+- Setiap infotype data memiliki string id dan minimal 2 atribut lain
+- Struktur ADT infotype beserta mekanisme input output atribut didefinisikan dalam `tipe_data.h` dan `tipe_data.cpp`
+- Setiap List melakukan pengecekan duplikat ID sebelum penambahan data baru
 
 ## Template Relasi
 - folder `kel_1` berisi contoh file dan menu untuk relasi **1-N/M-N dengan list relasi di dalam parent**
