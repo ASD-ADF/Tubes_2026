@@ -18,6 +18,9 @@ struct info_parent2{
 
 struct info_child2{
     string id;
+    string tgl_pinjam;
+    string tgl_jatuh_tempo;
+    bool dikembalikan;
 };
 
 struct info_parent3{
