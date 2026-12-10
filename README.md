@@ -1,5 +1,5 @@
 # Tubes_2026
-Template Tugas Besar Matakuliah Struktur Data TA 2025/2026-1
+Template Tugas Besar Matakuliah Struktur Data TA 2026/2027-1
 
 ## Ketentuan Umum
 - Setiap infotype data memiliki string id dan minimal 2 atribut lain
@@ -16,6 +16,8 @@ Template Tugas Besar Matakuliah Struktur Data TA 2025/2026-1
   <img src="https://user-images.githubusercontent.com/13241336/36650940-b11585f4-1ad8-11e8-9d76-7453248717b0.png" alt="1-N/M-N tanpa list relasi" width="400">
   
 (note: hanya contoh, pemilihan tipe relasi akan bergantung pada kasus yang dipilih)
+
+[Dokumen Instruksi](https://telkomuniversityofficial-my.sharepoint.com/:w:/g/personal/anditya_telkomuniversity_ac_id/cQrANYN4sWWqSoOO54gjYUNlEgUDABHn7SL-5cdqR633ncf7dw)
 
 ## Pembagian Kelompok
 ### Struktur Multi-Linked List per Judul
