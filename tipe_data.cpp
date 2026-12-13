@@ -1,12 +1,12 @@
 #include "tipe_data.h"
 
 void print_data(info_parent3 x, bool all){
-    cout << "ID Penumpang : " << x.id_penumpang << endl;
+    cout << "| " << x.id_penumpang <<  " | ";
     if (all){
-        cout << "Nama Penumpang: " << x.nama_penumpang << endl;
-        cout << "Umur: " << x.umur << endl;
-        cout << "Nomor Kursi: " << x.nomor_kursi << endl;
-        cout << "Kelas: " << x.kelas << endl;
+        cout << x.nama_penumpang << " | ";
+        cout << x.umur << " | ";
+        cout << "Nomor Kursi: " << x.nomor_kursi << " | ";
+        cout << "Kelas: " << x.kelas << " | " << endl;
     }
 }
 
@@ -27,11 +27,11 @@ void terima_data(info_parent3 &x, bool all){
 }
 
 void print_data(info_child3 x, bool all){
-    cout << "ID Bagasi: " << x.id_bagasi << endl;
+    cout << "| " << x.id_bagasi << " | ";
     if (all){
-        cout << "Berat Bagasi: " << x.berat_bagasi << endl;
-        cout << "Jenis Bagasi: " << x.jenis_bagasi << endl;
-        cout << "Deskripsi Bagasi: " << x.deskripsi_bagasi << endl;
+        cout << x.berat_bagasi << " | ";
+        cout << x.jenis_bagasi << " | ";
+        cout << x.deskripsi_bagasi << " | " << endl;
     }
 }
 

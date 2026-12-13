@@ -89,6 +89,7 @@ void print_list_parent3(List_parent3 L, bool all) {
     cin.ignore(); // Clear the input buffer after printing the list
     cin.get(); // Wait for user input before returning to the menu
 }
+
 adr_parent3 find_element_parent3(List_parent3 L, info_parent3 x) {
     adr_parent3 p = L.first;
     while (p != nullptr && p->info.id_penumpang != x.id_penumpang) {
