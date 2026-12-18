@@ -8,6 +8,7 @@ void create_list_child2(List_child2 &L) {
 adr_child2 alokasi_child2(info_child2 x) {
     adr_child2 P = new elm_child2;
     P->info = x;
+    P->buku = nullptr;
     P->next = nullptr;
     P->prev = nullptr;
     return P;

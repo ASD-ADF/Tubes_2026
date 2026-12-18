@@ -2,6 +2,7 @@
 #define PARENT2_H_INCLUDED
 
 #include "../tipe_data.h"
+#include "child2.h"
 
 #include <iostream>
 using namespace std;
@@ -10,13 +11,19 @@ typedef struct elm_parent2 *adr_parent2;
 
 struct elm_parent2 {
     info_parent2 info;
+    adr_parent2 next;
+    List_child2 child;
 };
 
 struct List_parent2 {
+    adr_parent2 first;
 };
 
 void create_list_parent2(List_parent2 &L);
 adr_parent2 alokasi_parent2(info_parent2 x);
+void dealokasi_parent2(adr_parent2 &P);
+
+void insert_first_parent2(List_parent2 &L, adr_parent2 P);
 
 void insert_last_parent2(List_parent2 &L, adr_parent2 P);
 

@@ -14,13 +14,14 @@ struct info_child1{
 
 struct info_parent2{
     string id;
+    string nama;
+    string alamat;
 };
 
 struct info_child2{
     string id;
-    string tgl_pinjam;
-    string tgl_jatuh_tempo;
-    bool dikembalikan;
+    int hari_pinjam;
+    bool sudah_kembali;
 };
 
 struct info_parent3{
@@ -29,6 +30,8 @@ struct info_parent3{
 
 struct info_child3{
     string id;
+    int stok;
+    string judul;
 };
 
 void print_data(info_parent1 x, bool all);

@@ -2,6 +2,7 @@
 #define CHILD2_H_INCLUDED
 
 #include "../tipe_data.h"
+#include "../kel_3/child3.h"
 
 #include <iostream>
 using namespace std;
@@ -11,6 +12,7 @@ typedef struct elm_child2 *adr_child2;
 
 struct elm_child2{
     info_child2 info;
+    adr_child3 buku;
     adr_child2 next;
     adr_child2 prev;
 };

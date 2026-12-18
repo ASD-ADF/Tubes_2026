@@ -9,6 +9,7 @@ adr_parent2 alokasi_parent2(info_parent2 x){
     adr_parent2 P = new elm_parent2;
     P->info = x;
     P->next = nullptr;
+    create_list_child2(P->child);
     return P;
 }
 
