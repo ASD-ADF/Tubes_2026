@@ -4,7 +4,7 @@
 
 using namespace std;
 
-void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_child3 &L_c3) {
+void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3 &L_p3) {
 
     adr_parent2 P_p2;
     adr_child2 P_c2;
@@ -83,10 +83,7 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_child3 
 
             cout << "ID Buku: ";
             cin >> id_buku;
-            P_c3 = L_c3.first;
-            while (P_c3 != nullptr && P_c3->info.id != id_buku) {
-                P_c3 = P_c3->next;
-            }
+            P_c3 = cari_buku(L_p3, id_buku);
 
             cout << "ID Peminjaman: ";
             cin >> x_c2.id;
