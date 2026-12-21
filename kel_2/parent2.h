@@ -33,7 +33,6 @@ adr_parent2 search_id_parent2(List_parent2 L, string id);
 adr_parent2 search_nama_parent2(List_parent2 L, string nama);
 
 void print_list_parent2(List_parent2 L, bool all);
-adr_parent2 find_element_parent2(List_parent2 L, info_parent2 x);
 
 
 #endif // PARENT2_H_INCLUDED
