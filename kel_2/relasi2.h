@@ -3,7 +3,7 @@
 
 #include "parent2.h"
 #include "child2.h"
-#include "../kel_3/child3.h"
+#include "../kel_3/parent3.h"
 
 #include <iostream>
 using namespace std;
@@ -17,6 +17,11 @@ struct List_rel2{
 const int BATAS_PINJAM = 3;       // buku yang belum kembali per anggota
 const int LAMA_PINJAM = 7;        // hari
 const int DENDA_PER_HARI = 1000;  // rupiah
+
+// Buku ada di list child tiap rak (kel_3), jadi dicari lintas rak.
+adr_child3 cari_buku(List_parent3 L, string id_buku);
+// Rak yang masih memuat node buku ini, nullptr kalau relasi sudah terputus.
+adr_parent3 cari_rak_buku(List_parent3 L, adr_child3 buku);
 
 // Mengembalikan "" kalau berhasil, atau alasan kalau ditolak.
 string pinjam_buku(adr_parent2 anggota, adr_child3 buku, string id_pinjam, int hari);

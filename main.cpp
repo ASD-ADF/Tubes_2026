@@ -16,6 +16,8 @@
 #include "kel_3/child3.h"
 #include "kel_3/menu3.h"
 
+#include "test_integrasi/menu_integrasi.h"
+
 using namespace std;
 
 List_parent1 L_p1;
@@ -55,7 +57,7 @@ void main_menu(){
             break;
         case 2:
             cout << ">> Membuka Modul Kelompok 2\n";
-            menu_2(L_p2, L_c2, L_r2);
+            menu_2(L_p2, L_c2, L_r2, L_p3);
             break;
         case 3:
             cout << ">> Membuka Modul Kelompok 3\n";
@@ -63,6 +65,7 @@ void main_menu(){
             break;
         case 4:
             cout << ">> Modul Test Integrasi\n";
+            menu_integrasi(L_p2, L_p3);
             break;
         case 0:
             cout << "Sistem ditutup.\n";

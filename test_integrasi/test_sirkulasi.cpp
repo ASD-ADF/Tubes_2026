@@ -1,5 +1,5 @@
 // Tes mandiri, tidak masuk project Code::Blocks (punya main sendiri).
-// g++ test_integrasi/test_sirkulasi.cpp tipe_data.cpp kel_2/parent2.cpp kel_2/child2.cpp kel_2/relasi2.cpp -o test
+// g++ test_integrasi/test_sirkulasi.cpp tipe_data.cpp kel_2/parent2.cpp kel_2/child2.cpp kel_2/relasi2.cpp kel_3/parent3.cpp kel_3/child3.cpp -o test
 #include <cassert>
 #include "../kel_2/relasi2.h"
 
@@ -36,6 +36,16 @@ int main(){
     assert(L.first == B && B->next == nullptr);
     hapus_anggota(L, B);
     assert(L.first == nullptr);
+
+    // buku dicari lintas rak, rak asal dicari lewat pointer node
+    List_parent3 R;
+    create_list_parent3(R);
+    adr_parent3 rak = alokasi_parent3({"RK1", "Komputer", "Teknik", 0});
+    insert_last_parent3(R, rak);
+    adr_child3 bk = alokasi_child3({"B7", 2, "Algoritma", "", "", 2020, ""});
+    add_child3(rak, bk);
+    assert(cari_buku(R, "B7") == bk && cari_buku(R, "B8") == nullptr);
+    assert(cari_rak_buku(R, bk) == rak && cari_rak_buku(R, &buku) == nullptr);
 
     cout << "OK" << endl;
 }

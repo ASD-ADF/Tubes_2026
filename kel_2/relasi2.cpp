@@ -1,5 +1,23 @@
 #include "relasi2.h"
 
+adr_child3 cari_buku(List_parent3 L, string id_buku){
+    for (adr_parent3 R = L.first; R != nullptr; R = R->next){
+        for (adr_child3 B = R->child.first; B != nullptr; B = B->next){
+            if (B->info.id == id_buku) return B;
+        }
+    }
+    return nullptr;
+}
+
+adr_parent3 cari_rak_buku(List_parent3 L, adr_child3 buku){
+    for (adr_parent3 R = L.first; R != nullptr; R = R->next){
+        for (adr_child3 B = R->child.first; B != nullptr; B = B->next){
+            if (B == buku) return R;
+        }
+    }
+    return nullptr;
+}
+
 string pinjam_buku(adr_parent2 anggota, adr_child3 buku, string id_pinjam, int hari){
     if (anggota == nullptr) return "Anggota tidak ditemukan";
     if (buku == nullptr) return "Buku tidak ditemukan";
