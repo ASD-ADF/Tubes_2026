@@ -37,6 +37,23 @@ int main(){
     hapus_anggota(L, B);
     assert(L.first == nullptr);
 
+    // hapus anggota di tengah, di ujung, dan yang tidak ada di list
+    adr_parent2 C = alokasi_parent2({"A3", "Caca", "Depok"});
+    adr_parent2 D = alokasi_parent2({"A4", "Dodi", "Bekasi"});
+    adr_parent2 E = alokasi_parent2({"A5", "Eka", "Cimahi"});
+    adr_parent2 luar = alokasi_parent2({"A6", "Fafa", "Garut"});
+    insert_last_parent2(L, C);
+    insert_last_parent2(L, D);
+    insert_last_parent2(L, E);
+    hapus_anggota(L, luar);
+    assert(luar == nullptr && L.first == C && C->next == D);
+    hapus_anggota(L, D);
+    assert(D == nullptr && C->next == E);
+    hapus_anggota(L, E);
+    assert(E == nullptr && L.first == C && C->next == nullptr);
+    hapus_anggota(L, C);
+    assert(L.first == nullptr);
+
     // buku dicari lintas rak, rak asal dicari lewat pointer node
     List_parent3 R;
     create_list_parent3(R);
