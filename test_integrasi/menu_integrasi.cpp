@@ -114,7 +114,7 @@ void menu_integrasi(List_parent2 &L_p2, List_parent3 &L_p3) {
         cout << "4. Isi data seed\n";
         cout << "0. Kembali\n";
         cout << "Pilih menu: ";
-        cin >> pilihan;
+        pilihan = baca_angka();
 
         switch (pilihan) {
         case 1: trace_relasi(L_p2, L_p3); break;

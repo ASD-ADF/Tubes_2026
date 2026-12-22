@@ -48,7 +48,7 @@ void main_menu(){
         cout << "4. Test Integrasi\n";
         cout << "0. Keluar\n";
         cout << "Pilih modul: ";
-        cin >> pilihan;
+        pilihan = baca_angka();
 
         switch (pilihan) {
         case 1:

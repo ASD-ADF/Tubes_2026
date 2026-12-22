@@ -30,7 +30,7 @@ void menu_1(List_parent1 &L_p1, List_child1 &L_c1){
         cout << "10. Print All\n";
         cout << "0. Kembali\n";
         cout << "Pilih modul: ";
-        cin >> pilihan;
+        pilihan = baca_angka();
 
         switch (pilihan) {
         case 1:

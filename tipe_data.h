@@ -59,4 +59,7 @@ void terima_data(info_parent3 &x, bool all);
 void print_data(info_child3 x, bool all);
 void terima_data(info_child3 &x, bool all);
 
+string baca_teks();  // satu baris utuh, boleh berspasi
+int baca_angka();    // ulangi sampai yang diketik angka
+
 #endif // TIPE_DATA_H_INCLUDED

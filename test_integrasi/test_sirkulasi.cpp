@@ -37,6 +37,16 @@ int main(){
     hapus_anggota(L, B);
     assert(L.first == nullptr);
 
+    // ID anggota kembar ditolak oleh list
+    adr_parent2 asli = alokasi_parent2({"A7", "Gita", "Bogor"});
+    adr_parent2 kembar = alokasi_parent2({"A7", "Hadi", "Bogor"});
+    insert_last_parent2(L, asli);
+    insert_last_parent2(L, kembar);
+    insert_first_parent2(L, kembar);
+    assert(L.first == asli && asli->next == nullptr);
+    dealokasi_parent2(kembar);
+    hapus_anggota(L, asli);
+
     // hapus anggota di tengah, di ujung, dan yang tidak ada di list
     adr_parent2 C = alokasi_parent2({"A3", "Caca", "Depok"});
     adr_parent2 D = alokasi_parent2({"A4", "Dodi", "Bekasi"});
