@@ -29,7 +29,7 @@ void terima_data(info_parent3 &x, bool all){
 void print_data(info_child3 x, bool all){
     cout << "| " << x.id_bagasi << " | ";
     if (all){
-        cout << x.berat_bagasi << " | ";
+        cout << x.berat_bagasi << " |  Kg ";
         cout << x.jenis_bagasi << " | ";
         cout << x.deskripsi_bagasi << " | " << endl;
     }
