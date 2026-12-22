@@ -70,6 +70,17 @@ void delete_last_parent2(List_parent2 &L, adr_parent2 &P){
     }
 }
 
+void delete_after_parent2(List_parent2 &L, adr_parent2 prec, adr_parent2 &P){
+    if (prec == nullptr || prec->next == nullptr){
+        P = nullptr;
+        return;
+    } else {
+        P = prec->next;
+        prec->next = P->next;
+        P->next = nullptr;
+    }
+}
+
 adr_parent2 search_id_parent2(List_parent2 L, string id){
     adr_parent2 P = L.first;
     while (P != nullptr){
@@ -92,27 +103,6 @@ adr_parent2 search_nama_parent2(List_parent2 L, string nama){
     return nullptr;
 }
 
-void delete_parent2(List_parent2 &L, adr_parent2 &P){
-    if (L.first == nullptr || P == nullptr){
-        return;
-    }
-    if (L.first == P){
-        delete_first_parent2(L, P);
-        return;
-    } else {
-        adr_parent2 Q = L.first;
-        while (Q->next != nullptr && Q->next != P){
-            Q = Q->next;
-        }
-
-        if (Q->next == P){
-            Q->next = P->next;
-            P->next = nullptr;
-        } else {
-            P = nullptr; // Element not found
-        }
-    }
-}
 
 void print_list_parent2(List_parent2 L, bool all){
     adr_parent2 P = L.first;
