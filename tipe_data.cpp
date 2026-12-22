@@ -5,8 +5,8 @@ void print_data(info_parent3 x, bool all){
     if (all){
         cout << x.nama_penumpang << " | ";
         cout << x.umur << " | ";
-        cout << "Nomor Kursi: " << x.nomor_kursi << " | ";
-        cout << "Kelas: " << x.kelas << " | " << endl;
+        cout << x.nomor_kursi << " | ";
+        cout << x.kelas << " | " << endl;
     }
 }
 

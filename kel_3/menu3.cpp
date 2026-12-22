@@ -49,7 +49,6 @@ void menu_3(List_parent3 &L_p3) {
             cout << "\n=== SHOW LIST PARENT ===\n";
             print_list_parent3(L_p3, true);
             cin.ignore(); 
-            cin.get(); 
             break;
         case 3:
             cout << "\n=== SEARCH PARENT ===\n";
