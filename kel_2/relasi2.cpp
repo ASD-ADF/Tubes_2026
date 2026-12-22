@@ -51,7 +51,14 @@ int kembalikan_buku(adr_parent2 anggota, string id_pinjam, int hari){
 }
 
 void hapus_anggota(List_parent2 &L, adr_parent2 &anggota){
-    delete_parent2(L, anggota);  // anggota jadi nullptr kalau tidak ada di L
+    if (anggota == nullptr) return;
+    if (anggota == L.first) {
+        delete_first_parent2(L, anggota);
+    } else {
+        adr_parent2 prec = L.first;
+        while (prec != nullptr && prec->next != anggota) prec = prec->next;
+        delete_after_parent2(L, prec, anggota);  // anggota jadi nullptr kalau tidak ada di L
+    }
     if (anggota == nullptr) return;
 
     while (anggota->child.first != nullptr){

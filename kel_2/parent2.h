@@ -20,20 +20,21 @@ struct List_parent2 {
 };
 
 void create_list_parent2(List_parent2 &L);
+
 adr_parent2 alokasi_parent2(info_parent2 x);
 void dealokasi_parent2(adr_parent2 &P);
 
 void insert_first_parent2(List_parent2 &L, adr_parent2 P);
-
 void insert_last_parent2(List_parent2 &L, adr_parent2 P);
 
 void delete_first_parent2(List_parent2 &L, adr_parent2 &P);
 void delete_last_parent2(List_parent2 &L, adr_parent2 &P);
-void delete_parent2(List_parent2 &L, adr_parent2 &P);
+void delete_after_parent2(List_parent2 &L, adr_parent2 prec, adr_parent2 &P);
 
-void print_list_parent2(List_parent2 L, bool all);
 adr_parent2 search_id_parent2(List_parent2 L, string id);
 adr_parent2 search_nama_parent2(List_parent2 L, string nama);
+
+void print_list_parent2(List_parent2 L, bool all);
 
 
 #endif // PARENT2_H_INCLUDED
