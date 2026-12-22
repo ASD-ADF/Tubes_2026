@@ -22,6 +22,10 @@ void dealokasi_parent2(adr_parent2 &P){
 
 void insert_first_parent2(List_parent2 &L, adr_parent2 P){
     if (P != nullptr){
+        if (search_id_parent2(L, P->info.id) != nullptr){
+            cout << "ID sudah ada!" << endl;
+            return;
+        }
         P->next = L.first;
         L.first = P;
     }
@@ -29,6 +33,10 @@ void insert_first_parent2(List_parent2 &L, adr_parent2 P){
 
 void insert_last_parent2(List_parent2 &L, adr_parent2 P){
    if (P == nullptr){
+    return;
+   }
+   if (search_id_parent2(L, P->info.id) != nullptr){
+    cout << "ID sudah ada!" << endl;
     return;
    }
    P->next = nullptr;

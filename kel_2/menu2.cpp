@@ -26,24 +26,25 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3
         cout << "4. Tambah Data Peminjaman\n";
         cout << "5. Tampilkan List Peminjaman\n";
         cout << "6. Cari Data Peminjaman\n";
-        cout << "7. Menambah Peminjaman ke Anggota\n";
-        cout << "8. Menghapus Peminjaman dari Anggota (Kembalikan Buku)\n";
-        cout << "9. Hapus Peminjaman\n";
-        cout << "10. Tampilkan Semua Anggota dan Peminjaman\n";
-        cout << "11. Hapus Anggota\n";
+        cout << "7. Menghapus Peminjaman dari Anggota (Kembalikan Buku)\n";
+        cout << "8. Hapus Peminjaman\n";
+        cout << "9. Tampilkan Semua Anggota dan Peminjaman\n";
+        cout << "10. Hapus Anggota\n";
         cout << "0. Kembali\n";
         cout << "Pilih modul: ";
-        cin >> pilihan;
+        pilihan = baca_angka();
 
         switch (pilihan) {
         case 1:
             cout << "ID Anggota: ";
-            cin >> x_p2.id;
+            x_p2.id = baca_teks();
             if (search_id_parent2(L_p2, x_p2.id) != nullptr) {
                 cout << "ID sudah ada!\n";
             } else {
                 cout << "Nama: ";
-                cin >> x_p2.nama;
+                x_p2.nama = baca_teks();
+                cout << "Alamat: ";
+                x_p2.alamat = baca_teks();
                 P_p2 = alokasi_parent2(x_p2);
                 create_list_child2(P_p2->child);
                 insert_last_parent2(L_p2, P_p2);
@@ -58,14 +59,14 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3
         case 3:
             P_p2 = nullptr;
             cout << "Cari berdasarkan (1. ID, 2. Nama): ";
-            cin >> cara;
+            cara = baca_angka();
             if (cara == 1) {
                 cout << "ID: ";
-                cin >> x_p2.id;
+                x_p2.id = baca_teks();
                 P_p2 = search_id_parent2(L_p2, x_p2.id);
             } else if (cara == 2) {
                 cout << "Nama: ";
-                cin >> x_p2.nama;
+                x_p2.nama = baca_teks();
                 P_p2 = search_nama_parent2(L_p2, x_p2.nama);
             }
             if (P_p2 != nullptr) {
@@ -76,19 +77,18 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3
             break;
 
         case 4:
-        case 7:
             cout << "ID Anggota: ";
-            cin >> x_p2.id;
+            x_p2.id = baca_teks();
             P_p2 = search_id_parent2(L_p2, x_p2.id);
 
             cout << "ID Buku: ";
-            cin >> id_buku;
+            id_buku = baca_teks();
             P_c3 = cari_buku(L_p3, id_buku);
 
             cout << "ID Peminjaman: ";
-            cin >> x_c2.id;
+            x_c2.id = baca_teks();
             cout << "Hari pinjam (angka): ";
-            cin >> hari;
+            hari = baca_angka();
 
             pesan = pinjam_buku(P_p2, P_c3, x_c2.id, hari);
             if (pesan == "") {
@@ -100,13 +100,13 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3
 
         case 5:
             cout << "ID Anggota: ";
-            cin >> x_p2.id;
+            x_p2.id = baca_teks();
             P_p2 = search_id_parent2(L_p2, x_p2.id);
             if (P_p2 == nullptr) {
                 cout << "Anggota tidak ditemukan.\n";
             } else {
                 cout << "Urutan (1. Maju, 2. Mundur): ";
-                cin >> cara;
+                cara = baca_angka();
                 if (cara == 2) {
                     print_list_mundur_child2(P_p2->child, true);
                 } else {
@@ -116,16 +116,16 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3
             break;
 
         case 6:
-        case 9:
+        case 8:
             cout << "ID Anggota: ";
-            cin >> x_p2.id;
+            x_p2.id = baca_teks();
             P_p2 = search_id_parent2(L_p2, x_p2.id);
             if (P_p2 == nullptr) {
                 cout << "Anggota tidak ditemukan.\n";
                 break;
             }
             cout << "ID Peminjaman: ";
-            cin >> x_c2.id;
+            x_c2.id = baca_teks();
             P_c2 = find_element_child2(P_p2->child, x_c2);
             if (P_c2 == nullptr) {
                 cout << "Peminjaman tidak ditemukan.\n";
@@ -141,14 +141,14 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3
             }
             break;
 
-        case 8:
+        case 7:
             cout << "ID Anggota: ";
-            cin >> x_p2.id;
+            x_p2.id = baca_teks();
             P_p2 = search_id_parent2(L_p2, x_p2.id);
             cout << "ID Peminjaman: ";
-            cin >> x_c2.id;
+            x_c2.id = baca_teks();
             cout << "Hari kembali (angka): ";
-            cin >> hari;
+            hari = baca_angka();
 
             denda = kembalikan_buku(P_p2, x_c2.id, hari);
             if (denda == -1) {
@@ -158,7 +158,7 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3
             }
             break;
 
-        case 10:
+        case 9:
             if (L_p2.first == nullptr) {
                 cout << "List kosong.\n";
             }
@@ -172,9 +172,9 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2, List_parent3
             }
             break;
 
-        case 11:
+        case 10:
             cout << "ID Anggota: ";
-            cin >> x_p2.id;
+            x_p2.id = baca_teks();
             P_p2 = search_id_parent2(L_p2, x_p2.id);
             if (P_p2 == nullptr) {
                 cout << "Anggota tidak ditemukan.\n";

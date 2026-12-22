@@ -1,5 +1,8 @@
 #include "tipe_data.h"
 
+#include <cstdlib>
+#include <sstream>
+
 void print_data(info_child2 x, bool all) {
     cout << "ID: " << x.id << endl;
     cout << "Hari pinjam: " << x.hari_pinjam << endl;
@@ -13,9 +16,9 @@ void print_data(info_child2 x, bool all) {
 
 void terima_data(info_child2 &x, bool all) {
     cout << "ID peminjaman: ";
-    cin >> x.id;
+    x.id = baca_teks();
     cout << "Hari pinjam: ";
-    cin >> x.hari_pinjam;
+    x.hari_pinjam = baca_angka();
     x.sudah_kembali = false;
 }
 
@@ -28,11 +31,11 @@ void print_data(info_parent2 x, bool all) {
 
 void terima_data(info_parent2 &x, bool all) {
     cout << "ID anggota: ";
-    cin >> x.id;
+    x.id = baca_teks();
     cout << "Nama: ";
-    cin >> x.nama;
+    x.nama = baca_teks();
     cout << "Alamat: ";
-    cin >> x.alamat;
+    x.alamat = baca_teks();
 }
 
 void print_data(info_child3 x, bool all) {
@@ -48,17 +51,34 @@ void print_data(info_child3 x, bool all) {
 
 void terima_data(info_child3 &x, bool all) {
     cout << "ID buku: ";
-    cin >> x.id;
+    x.id = baca_teks();
     cout << "Judul: ";
-    cin >> x.judul;
+    x.judul = baca_teks();
     cout << "Penulis: ";
-    cin >> x.penulis;
+    x.penulis = baca_teks();
     cout << "Penerbit: ";
-    cin >> x.penerbit;
+    x.penerbit = baca_teks();
     cout << "Tahun terbit: ";
-    cin >> x.tahun_terbit;
+    x.tahun_terbit = baca_angka();
     cout << "Kategori: ";
-    cin >> x.kategori;
+    x.kategori = baca_teks();
     cout << "Stok: ";
-    cin >> x.stok;
+    x.stok = baca_angka();
+}
+
+// Input dibaca per baris supaya spasi atau salah ketik tidak merusak input berikutnya.
+string baca_teks() {
+    string s;
+    if (!getline(cin >> ws, s)) exit(0);  // input habis: keluar, jangan loop
+    return s.substr(0, s.find_last_not_of(" \t\r") + 1);
+}
+
+int baca_angka() {
+    while (true) {
+        istringstream in(baca_teks());
+        int x;
+        char sisa;
+        if (in >> x && !(in >> sisa)) return x;
+        cout << "Masukkan angka: ";
+    }
 }
