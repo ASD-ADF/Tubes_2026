@@ -14,18 +14,31 @@ struct info_child1{
 
 struct info_parent2{
     string id;
+    string nama;
+    string alamat;
 };
 
 struct info_child2{
     string id;
+    int hari_pinjam;
+    bool sudah_kembali;
 };
 
 struct info_parent3{
     string id;
+    string nama;
+    string kategori;
+    int jumlah_buku;
 };
 
 struct info_child3{
     string id;
+    int stok;
+    string judul;
+    string penulis;
+    string penerbit;
+    int tahun_terbit;
+    string kategori;
 };
 
 void print_data(info_parent1 x, bool all);
@@ -45,5 +58,8 @@ void terima_data(info_parent3 &x, bool all);
 
 void print_data(info_child3 x, bool all);
 void terima_data(info_child3 &x, bool all);
+
+string baca_teks();  // satu baris utuh, boleh berspasi
+int baca_angka();    // ulangi sampai yang diketik angka
 
 #endif // TIPE_DATA_H_INCLUDED
