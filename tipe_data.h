@@ -14,6 +14,7 @@ struct info_child1{
 
 struct info_parent2{
     string id;
+    string nama;
 };
 
 struct info_child2{
