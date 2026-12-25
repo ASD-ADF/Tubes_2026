@@ -3,6 +3,7 @@
 
 #include "../tipe_data.h"
 #include "child3.h"
+#include "../kel_2/parent2.h"
 
 #include <iostream>
 using namespace std;
@@ -11,10 +12,13 @@ typedef struct elm_parent3 *adr_parent3;
 
 struct elm_parent3 {
     info_parent3 info;
-    List_child3 child;
+    adr_parent3 next;
+    adr_child3 child;
+    adr_parent2 pesawat; // Pointer to the corresponding parent in kel_2
 };
 
 struct List_parent3 {
+    adr_parent3 first;
 };
 
 void create_list_parent3(List_parent3 &L);
@@ -32,4 +36,5 @@ adr_parent3 find_element_parent3(List_parent3 L, info_parent3 x);
 void add_child3(adr_parent3 &R, adr_child3 K);
 void remove_child3(adr_parent3 &R, adr_child3 &K);
 
+void set_pesawat_parent3(adr_parent3 &P, adr_parent2 pesawat);
 #endif // PARENT3_H_INCLUDED
