@@ -22,10 +22,15 @@ struct info_child2{
 
 struct info_parent3{
     string id;
+    string tanggal;
+    string dokter;
 };
 
 struct info_child3{
     string id;
+    string nama;
+    int harga;
+    int jumlah;
 };
 
 void print_data(info_parent1 x, bool all);
