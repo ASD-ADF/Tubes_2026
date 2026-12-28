@@ -1,5 +1,6 @@
 #include "parent2.h"
 #include "relasi2.h"
+
 void create_list_parent2(List_parent2 &L)
 {
     L.first = nullptr;
@@ -10,7 +11,6 @@ adr_parent2 alokasi_parent2(info_parent2 x)
     adr_parent2 P = new elm_parent2;
     P->info = x;
     P->next = nullptr;
-    create_list_child2(P->kunjungan);
     return P;
 }
 
@@ -29,8 +29,10 @@ void insert_last_parent2(List_parent2& L, adr_parent2 P)
 
 void delete_first_parent2(List_parent2& L, adr_parent2 &P)
 {
-    P = L.first;
-    if (P != nullptr) {
+    if (L.first == nullptr) {      
+        P = nullptr;
+    } else {
+        P = L.first;
         L.first = P->next;
         P->next = nullptr;
     }
@@ -73,28 +75,25 @@ void delete_parent2(List_parent2& L, adr_parent2 &P)
 
 void print_list_parent2(List_parent2 L, bool all)
 {
+    if (L.first == nullptr) {
+        cout << "List pasien kosong.\n";
+    } else {
+        adr_parent2 P = L.first;
+        int i = 1;
+        while (P != nullptr) {
+            cout << i << ". ";
+            print_data(P->info, all);
+            P = P->next;
+            i++;
+        }
+    }
+}
+
+adr_parent2 find_element_parent2(List_parent2 L, info_parent2 x)
+{
     adr_parent2 P = L.first;
     while (P != nullptr && P->info.id != x.id) {
         P = P->next;
     }
     return P;
-}
-
-adr_parent2 find_element_parent2(List_parent2 L, info_parent2 x)
-{
-    info_child2 cari;
-    cari.id = id;
-
-    adr_child2 C = nullptr;
-    adr_parent2 P = L.first;
-    pemilik = nullptr;
-
-    while (P != nullptr && C == nullptr) {
-        C = find_element_child2(P->kunjungan, cari);
-        if (C != nullptr) {
-            pemilik = P;
-        }
-        P = P->next;
-    }
-    return C;
 }
