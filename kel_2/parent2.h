@@ -10,7 +10,6 @@ typedef struct elm_parent2 *adr_parent2;
 
 struct elm_parent2 {
     info_parent2 info;
-    List_child2 kunjungan;
     adr_parent2 next;
 };
 
