@@ -14,7 +14,7 @@ struct elm_parent2 {
 };
 
 struct List_parent2 {
-    adrParent2 first;
+    adr_parent2 first;
 };
 
 void create_list_parent2(List_parent2 &L);

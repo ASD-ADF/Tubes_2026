@@ -29,7 +29,7 @@ void insert_last_parent2(List_parent2& L, adr_parent2 P)
 
 void delete_first_parent2(List_parent2& L, adr_parent2 &P)
 {
-    if (L.first == nullptr) {      
+    if (L.first == nullptr) {
         P = nullptr;
     } else {
         P = L.first;
@@ -38,7 +38,7 @@ void delete_first_parent2(List_parent2& L, adr_parent2 &P)
     }
 }
 
-void delete_last_parent2(List_parent2& L, adr_parent2(&P)
+void delete_last_parent2(List_parent2& L, adr_parent2(&P))
 {
     if (L.first == nullptr) {
         P = nullptr;
