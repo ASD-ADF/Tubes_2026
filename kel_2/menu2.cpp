@@ -39,8 +39,7 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2) {
             terima_data(x_p2, false);                       // ID dulu
             if (find_element_parent2(L_p2, x_p2) != nullptr) {
                 cout << "ID parent sudah dipakai.\n";
-            } else {
-                terima_data(x_p2, true);                        // atribut lainnya
+            } else {                     // atribut lainnya
                 insert_last_parent2(L_p2, alokasi_parent2(x_p2));
                 cout << "Parent berhasil ditambahkan.\n";
             }
@@ -71,7 +70,6 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2) {
             if (find_element_child2(L_c2, x_c2) != nullptr) {
                 cout << "ID child sudah dipakai.\n";
             } else {
-                terima_data(x_c2, true);                        // atribut lainnya
                 insert_last_child2(L_c2, alokasi_child2(x_c2));
                 cout << "Child berhasil ditambahkan.\n";
             }
