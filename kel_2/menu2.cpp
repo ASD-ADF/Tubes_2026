@@ -82,7 +82,11 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2) {
 
         case 5:
             cout << "5. Show List CHILD\n";
-            print_list_child2(L_c2, true);
+            if (L_c2.first == nullptr) {
+                cout << "List child kosong.\n";
+            } else {
+                print_list_child2(L_c2, true);
+            }
             break;
 
         case 6:
