@@ -142,3 +142,40 @@ int count_child_of_parent2(List_rel2 L, adr_parent2 parent)
     }
     return n;
 }
+
+// Telusur riwayat MAJU: dari kunjungan paling awal (first) ke paling akhir (last),
+// hanya yang terhubung ke pasien 'parent'
+void print_riwayat_maju2(List_child2 Lc, List_rel2 Lr, adr_parent2 parent)
+{
+    adr_child2 c = Lc.first;
+    int i = 1;
+    while (c != nullptr) {
+        if (find_element_rel2(Lr, parent, c) != nullptr) {
+            cout << "     " << i << ". ";
+            print_data(c->info, true);
+            i++;
+        }
+        c = c->next;
+    }
+    if (i == 1) {
+        cout << "     (belum ada kunjungan)\n";
+    }
+}
+
+// Telusur riwayat MUNDUR: dari kunjungan paling akhir (last) ke paling awal (first)
+void print_riwayat_mundur2(List_child2 Lc, List_rel2 Lr, adr_parent2 parent)
+{
+    adr_child2 c = Lc.last;
+    int i = 1;
+    while (c != nullptr) {
+        if (find_element_rel2(Lr, parent, c) != nullptr) {
+            cout << "     " << i << ". ";
+            print_data(c->info, true);
+            i++;
+        }
+        c = c->prev;
+    }
+    if (i == 1) {
+        cout << "     (belum ada kunjungan)\n";
+    }
+}

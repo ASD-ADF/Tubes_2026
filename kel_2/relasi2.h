@@ -33,4 +33,6 @@ adr_rel2 find_element_rel2(List_rel2 L, adr_parent2 parent, adr_child2 child);
 void print_child_of_parent2(List_rel2 L, adr_parent2 parent);
 int count_child_of_parent2(List_rel2 L, adr_parent2 parent);
 
+void print_riwayat_maju2(List_child2 Lc, List_rel2 Lr, adr_parent2 parent);
+void print_riwayat_mundur2(List_child2 Lc, List_rel2 Lr, adr_parent2 parent);
 #endif // RELASI2_H_INCLUDED

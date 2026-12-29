@@ -32,5 +32,6 @@ void delete_child2(List_child2 &L, adr_child2 &P);
 void print_list_child2(List_child2 L, bool all);
 adr_child2 find_element_child2(List_child2 L, info_child2 x);
 
+void print_mundur_child2(List_child2 L, bool all);
 
 #endif // CHILD2_H_INCLUDED

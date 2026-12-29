@@ -16,19 +16,22 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2) {
     int pilihan;
     do {
         cout << "\n==================================================\n";
-        cout << "  Contoh Menu M-N dengan List RELASI Terpisah \n";
+        cout << "  MODUL PASIEN - Pendaftaran & Rawat Jalan\n";
+        cout << "  Pasien (SLL) - Relasi - Kunjungan (DLL)\n";
         cout << "==================================================\n";
-        cout << "1. Insert PARENT Baru\n";
+        cout << "1. Insert PARENT (Pasien) Baru\n";
         cout << "2. Show List PARENT\n";
         cout << "3. Search PARENT\n";
-        cout << "4. Insert CHILD Baru\n";
+        cout << "4. Insert CHILD (Kunjungan) Baru\n";
         cout << "5. Show List CHILD\n";
         cout << "6. Search CHILD\n";
         cout << "7. Add CHILD ke dalam PARENT\n";
         cout << "8. Remove CHILD dari PARENT\n";
         cout << "9. Delete CHILD\n";
         cout << "10. Print All\n";
-        cout << "11. Delete PARENT\n";
+        cout << "11. Delete PARENT (beserta semua kunjungannya)\n";
+        cout << "12. Riwayat Kunjungan Pasien (Maju)\n";
+        cout << "13. Riwayat Kunjungan Pasien (Mundur)\n";
         cout << "0. Kembali\n";
         cout << "Pilih modul: ";
         cin >> pilihan;
@@ -39,7 +42,8 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2) {
             terima_data(x_p2, false);                       // ID dulu
             if (find_element_parent2(L_p2, x_p2) != nullptr) {
                 cout << "ID parent sudah dipakai.\n";
-            } else {                     // atribut lainnya
+            } else {
+                terima_detail(x_p2);                        // atribut lainnya
                 insert_last_parent2(L_p2, alokasi_parent2(x_p2));
                 cout << "Parent berhasil ditambahkan.\n";
             }
@@ -70,6 +74,7 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2) {
             if (find_element_child2(L_c2, x_c2) != nullptr) {
                 cout << "ID child sudah dipakai.\n";
             } else {
+                terima_detail(x_c2);                        // atribut lainnya
                 insert_last_child2(L_c2, alokasi_child2(x_c2));
                 cout << "Child berhasil ditambahkan.\n";
             }
@@ -116,11 +121,16 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2) {
                 P_c2 = find_element_child2(L_c2, x_c2);
                 if (P_c2 == nullptr) {
                     cout << "Child tidak ditemukan.\n";
-                } else if (find_element_rel2(L_r2, P_p2, P_c2) != nullptr) {
-                    cout << "Child sudah ada di parent tersebut.\n";
                 } else {
-                    insert_last_rel2(L_r2, alokasi_rel2(P_p2, P_c2));
-                    cout << "Child berhasil ditambahkan ke parent.\n";
+                    // 1 kunjungan hanya boleh dimiliki 1 pasien
+                    P_r2 = find_element_rel2(L_r2, nullptr, P_c2);
+                    if (P_r2 != nullptr) {
+                        cout << "Child sudah dimiliki parent "
+                             << P_r2->parent->info.id << ".\n";
+                    } else {
+                        insert_last_rel2(L_r2, alokasi_rel2(P_p2, P_c2));
+                        cout << "Child berhasil ditambahkan ke parent.\n";
+                    }
                 }
             }
             break;
@@ -190,17 +200,44 @@ void menu_2(List_parent2 &L_p2, List_child2 &L_c2, List_rel2 &L_r2) {
             if (P_p2 == nullptr) {
                 cout << "Parent tidak ditemukan.\n";
             } else {
-                // lepas semua relasi milik parent ini lebih dulu
-                // (data child tetap ada, hanya hubungannya yang diputus)
+                // CASCADING: hapus semua relasi milik parent ini,
+                // sekaligus semua child (kunjungan) yang terhubung
                 P_r2 = find_element_rel2(L_r2, P_p2, nullptr);
                 while (P_r2 != nullptr) {
+                    P_c2 = P_r2->child;
                     delete_rel2(L_r2, P_r2);
                     delete P_r2;
+                    delete_child2(L_c2, P_c2);
+                    delete P_c2;
                     P_r2 = find_element_rel2(L_r2, P_p2, nullptr);
                 }
                 delete_parent2(L_p2, P_p2);
                 delete P_p2;
-                cout << "Parent berhasil dihapus.\n";
+                cout << "Parent beserta seluruh kunjungannya berhasil dihapus.\n";
+            }
+            break;
+
+        case 12:
+            cout << "12. Riwayat Kunjungan (Maju)\n";
+            terima_data(x_p2, false);
+            P_p2 = find_element_parent2(L_p2, x_p2);
+            if (P_p2 == nullptr) {
+                cout << "Parent tidak ditemukan.\n";
+            } else {
+                print_data(P_p2->info, true);
+                print_riwayat_maju2(L_c2, L_r2, P_p2);
+            }
+            break;
+
+        case 13:
+            cout << "13. Riwayat Kunjungan (Mundur)\n";
+            terima_data(x_p2, false);
+            P_p2 = find_element_parent2(L_p2, x_p2);
+            if (P_p2 == nullptr) {
+                cout << "Parent tidak ditemukan.\n";
+            } else {
+                print_data(P_p2->info, true);
+                print_riwayat_mundur2(L_c2, L_r2, P_p2);
             }
             break;
 
