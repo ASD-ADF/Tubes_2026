@@ -8,17 +8,20 @@ using namespace std;
 
 
 typedef struct elm_child2 *adr_child2;
+typedef struct elm_dokter *adr_dokter;
 
 struct elm_child2{
     info_child2 info;
     adr_child2 next;
     adr_child2 prev;
+    adr_dokter dokter;
 };
 
 struct List_child2 {
     adr_child2 first;
     adr_child2 last;
 };
+
 
 void create_list_child2(List_child2 &L);
 adr_child2 alokasi_child2(info_child2 x);
@@ -31,7 +34,7 @@ void delete_child2(List_child2 &L, adr_child2 &P);
 
 void print_list_child2(List_child2 L, bool all);
 adr_child2 find_element_child2(List_child2 L, info_child2 x);
-
+void hubungkan_dokter_child2(adr_child2 P, adr_dokter D);
 void print_mundur_child2(List_child2 L, bool all);
 
 #endif // CHILD2_H_INCLUDED
