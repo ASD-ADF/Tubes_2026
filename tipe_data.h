@@ -13,11 +13,17 @@ struct info_child1{
 };
 
 struct info_parent2{
-    string id;
+    string id;          // contoh: P001
+    string nama;
+    int umur;
+    string alamat;
 };
 
 struct info_child2{
-    string id;
+    string id;          // contoh: K001
+    string tanggal;     // contoh: 2026-12-10
+    string keluhan;
+    string id_dokter;   // ID Dokter (modul_poli, kelompok 1)
 };
 
 struct info_parent3{
@@ -36,9 +42,11 @@ void terima_data(info_child1 &x, bool all);
 
 void print_data(info_parent2 x, bool all);
 void terima_data(info_parent2 &x, bool all);
+void terima_detail(info_parent2 &x);
 
 void print_data(info_child2 x, bool all);
 void terima_data(info_child2 &x, bool all);
+void terima_detail(info_child2 &x);
 
 void print_data(info_parent3 x, bool all);
 void terima_data(info_parent3 &x, bool all);
